@@ -13,6 +13,7 @@ import com.example.studentrecords.StudentViewModel
 @Composable
 fun StudentListScreen(viewModel: StudentViewModel, onAddClick: () -> Unit, onStudentClick: (Int) -> Unit) {
     val students by viewModel.students.collectAsState()
+    val searchText by viewModel.searchText.collectAsState()
 
     Scaffold(
         topBar = { TopAppBar(title = { Text("Student Records") }) },
@@ -22,15 +23,24 @@ fun StudentListScreen(viewModel: StudentViewModel, onAddClick: () -> Unit, onStu
             }
         }
     ) { padding ->
-        LazyColumn(modifier = Modifier.fillMaxSize().padding(padding).padding(16.dp)) {
-            items(students, key = { it.id }) { student ->
-                Card(
-                    onClick = { onStudentClick(student.id) },
-                    modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp)
-                ) {
-                    Column(modifier = Modifier.padding(16.dp)) {
-                        Text(student.name, style = MaterialTheme.typography.titleMedium)
-                        Text("${student.course} - Year ${student.yearLevel}")
+        Column(modifier = Modifier.fillMaxSize().padding(padding).padding(16.dp)) {
+            OutlinedTextField(
+                value = searchText,
+                onValueChange = { viewModel.searchText.value = it },
+                label = { Text("Search name or course") },
+                singleLine = true,
+                modifier = Modifier.fillMaxWidth()
+            )
+            LazyColumn(modifier = Modifier.fillMaxSize()) {
+                items(students, key = { it.id }) { student ->
+                    Card(
+                        onClick = { onStudentClick(student.id) },
+                        modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp)
+                    ) {
+                        Column(modifier = Modifier.padding(16.dp)) {
+                            Text(student.name, style = MaterialTheme.typography.titleMedium)
+                            Text("${student.course} - Year ${student.yearLevel}")
+                        }
                     }
                 }
             }
