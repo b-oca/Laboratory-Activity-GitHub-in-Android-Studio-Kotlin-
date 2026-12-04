@@ -1,15 +1,39 @@
 package com.example.studentrecords.ui
 
-import androidx.compose.material3.Text
-import androidx.compose.runtime.Composable
+import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
+import androidx.compose.material3.*
+import androidx.compose.runtime.*
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.unit.dp
 import com.example.studentrecords.StudentViewModel
 
-// ui/StudentListScreen.kt (Member 3)
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun StudentListScreen(
-    viewModel: StudentViewModel,
-    onAddClick: () -> Unit,
-    onStudentClick: (Int) -> Unit
-) {
-    Text("TODO: Member 3 - student list")
+fun StudentListScreen(viewModel: StudentViewModel, onAddClick: () -> Unit, onStudentClick: (Int) -> Unit) {
+    val students by viewModel.students.collectAsState()
+
+    Scaffold(
+        topBar = { TopAppBar(title = { Text("Student Records") }) },
+        floatingActionButton = {
+            FloatingActionButton(onClick = onAddClick) {
+                Text("+", style = MaterialTheme.typography.headlineMedium)
+            }
+        }
+    ) { padding ->
+        LazyColumn(modifier = Modifier.fillMaxSize().padding(padding).padding(16.dp)) {
+            items(students, key = { it.id }) { student ->
+                Card(
+                    onClick = { onStudentClick(student.id) },
+                    modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp)
+                ) {
+                    Column(modifier = Modifier.padding(16.dp)) {
+                        Text(student.name, style = MaterialTheme.typography.titleMedium)
+                        Text("${student.course} - Year ${student.yearLevel}")
+                    }
+                }
+            }
+        }
+    }
 }
