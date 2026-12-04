@@ -7,16 +7,38 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.example.studentrecords.StudentViewModel
 import com.example.studentrecords.data.Student
+import com.example.studentrecords.ui.theme.StudentRecordsTheme
 import com.example.studentrecords.util.validateStudent
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun AddStudentScreen(
     viewModel: StudentViewModel,
     onDone: () -> Unit
+) {
+    AddStudentContent(
+        onSave = { name, course, yearLevel ->
+            viewModel.addStudent(
+                Student(
+                    name = name,
+                    course = course,
+                    yearLevel = yearLevel
+                )
+            )
+            onDone()
+        },
+        onCancel = onDone
+    )
+}
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+fun AddStudentContent(
+    onSave: (String, String, Int) -> Unit,
+    onCancel: () -> Unit
 ) {
     var name by remember { mutableStateOf("") }
     var course by remember { mutableStateOf("") }
@@ -88,7 +110,7 @@ fun AddStudentScreen(
                 horizontalArrangement = Arrangement.spacedBy(12.dp)
             ) {
                 OutlinedButton(
-                    onClick = onDone,
+                    onClick = onCancel,
                     modifier = Modifier.weight(1f)
                 ) {
                     Text("Cancel")
@@ -100,14 +122,7 @@ fun AddStudentScreen(
                         if (error != null) {
                             errorMessage = error
                         } else {
-                            viewModel.addStudent(
-                                Student(
-                                    name = name.trim(),
-                                    course = course.trim(),
-                                    yearLevel = yearText.trim().toInt()
-                                )
-                            )
-                            onDone()
+                            onSave(name.trim(), course.trim(), yearText.trim().toInt())
                         }
                     },
                     modifier = Modifier.weight(1f)
@@ -116,5 +131,16 @@ fun AddStudentScreen(
                 }
             }
         }
+    }
+}
+
+@Preview(showBackground = true)
+@Composable
+fun AddStudentScreenPreview() {
+    StudentRecordsTheme {
+        AddStudentContent(
+            onSave = { _, _, _ -> },
+            onCancel = {}
+        )
     }
 }
