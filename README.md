@@ -26,3 +26,25 @@ A collaborative Android CRUD application built with **Kotlin**, **Jetpack Compos
 | Member 3 | `@kimjonard` | Developer | Read: student list + search | `feature/read` | `ui/StudentListScreen.kt` |
 | Member 4 | `@Ianisraelxd` | Developer | Update: edit student screen | `feature/update` | `ui/EditStudentScreen.kt` |
 | Member 5 | `@b-oca` *(covering)* | Developer / UI | Delete dialog + app theme | `feature/delete` | `ui/DeleteConfirmDialog.kt`, `ui/theme/*`, `res/values/strings.xml` |
+
+## How to Clone and Run
+
+1. **Clone the repository** in Android Studio:
+   - Choose **Clone Repository** (or **File > New > Project from Version Control...**).
+   - Paste: `https://github.com/b-oca/Laboratory-Activity-GitHub-in-Android-Studio-Kotlin-.git`
+   - Click **Clone** and **Trust Project**.
+2. **Sync Gradle**:
+   - Wait for Gradle Sync to download dependencies and generate Room classes via KSP.
+3. **Run the app**:
+   - Select an Android Emulator (API 24+) or physical Android device with USB debugging enabled.
+   - Click **Run** (`Shift+F10`).
+4. **Inspect the local database (optional)**:
+   - Open **View > Tool Windows > App Inspection > Database Inspector** and select the `students` table.
+
+### Command-Line Build
+```bash
+./gradlew assembleDebug
+```
+
+## App Screenshot
+> *Add an emulator screenshot here once all CRUD screens are merged into `main`.*
